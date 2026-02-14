@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Moyen Âge Pop - Prof. Maria Grazia Bianco</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2ed573;
+            --accent: #ffa502;
+            --bg: #f1f2f6;
+            --text: #2f3542;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 5px solid var(--primary);
+        }
+
+        h1 { margin: 10px 0; color: var(--primary); font-size: 2rem; }
+        h2 { color: var(--accent); }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .btn-secondary { background: var(--accent); }
+
+        .nav-buttons { text-align: center; margin-top: 30px; }
+
+        .matching-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .item {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 3px solid #dee2e6;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 80px;
+        }
+
+        .item small {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #57606f;
+            line-height: 1.2;
+        }
+
+        .item:hover { border-color: var(--accent); background: #fffbe6; }
+        .item.selected { border-color: var(--primary); background: #ffebeb; transform: scale(1.02); }
+        .item.correct { border-color: var(--secondary); background: #e8f9ee; cursor: default; }
+        .item.wrong { border-color: #ff4757; background: #fff0f0; }
+
+        .emoji-big { font-size: 4rem; display: block; margin-bottom: 15px; }
+
+        .signature { font-weight: bold; color: var(--primary); margin: 10px 0; }
+        .footer-resources { font-style: italic; color: #747d8c; margin-top: 5px; }
+
+        .feedback {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 24px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 600px) {
+            .matching-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="signature">SITE CREATED BY PROF. MARIA GRAZIA BIANCO</div>
+        <h1>L'Aventure Médiévale 🏰✨</h1>
+    </header>
+
+    <div class="container">
+        <!-- PAGE 1: HOME -->
+        <div id="page-home" class="card" style="text-align: center;">
+            <span class="emoji-big">🎭</span>
+            <h2>Salut les copains !</h2>
+            <p>Bienvenue dans un voyage incroyable entre le Moyen Âge et aujourd'hui !</p>
+            <p>Est-ce que Roland ressemble à Spider-Man ? Charlemagne est-il le Roi Lion ?</p>
+            <p><i>Relie les personnages per scoprire il mondo dei cavalieri con le tue star preferite!</i></p>
+            <img src="https://images.unsplash.com/photo-1599739291060-4578e77dac5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Château médiéval">
+            <div class="nav-buttons">
+                <button class="btn" onclick="showPage('page-ex1')">C'est parti ! 🚀</button>
+            </div>
+            <p class="footer-resources">learning and studying resources</p>
+        </div>
+
+        <!-- PAGE 2: EXERCICE 1 (La Chanson de Roland) -->
+        <div id="page-ex1" class="card hidden">
+            <h2>Épisode 1 : La Chanson de Roland ⚔️</h2>
+            <p>Associe le personnage médiéval à sa version moderne !</p>
+            
+            <div class="matching-container" id="game1">
+                <div class="column left">
+                    <div class="item" data-id="1"><b>Roland</b><br>(preux, vaillant, courageux, fier)</div>
+                    <div class="item" data-id="2"><b>Olivier</b><br>(sage, fidèle)</div>
+                    <div class="item" data-id="3"><b>Charlemagne</b><br>(puissant, mythique)</div>
+                    <div class="item" data-id="4"><b>Ganelon</b><br>(traître, déloyal, félon)</div>
+                    <div class="item" data-id="5"><b>Marsile</b><br>(ennemi, chef du camp adverse)</div>
+                    <div class="item" data-id="6"><b>Aude</b><br>(fiancée, sensible, fragile)</div>
+                </div>
+                <div class="column right">
+                    <div class="item" data-match="3">
+                        <b>Mufasa</b> (Le Roi Lion) 🦁
+                        <small>Il est fort et respecté. Il protège son peuple. Il représente les valeurs et la justice.</small>
+                    </div>
+                    <div class="item" data-match="1">
+                        <b>Tom Holland</b> (Spider-Man) 🕷️
+                        <small>Il est courageux. Il protège les autres. Il est prêt à se sacrifier pour faire le bien.</small>
+                    </div>
+                    <div class="item" data-match="6">
+                        <b>Giulia Stabile</b> 💃
+                        <small>Elle est douce et sensible. Elle montre ses émotions. Elle est liée à l’amour.</small>
+                    </div>
+                    <div class="item" data-match="2">
+                        <b>Hermione Granger</b> 🪄
+                        <small>Elle est intelligente et calme. Elle donne de bons conseils. Elle est fidèle à ses amis.</small>
+                    </div>
+                    <div class="item" data-match="5">
+                        <b>Sfera Ebbasta</b> 🎤
+                        <small>Il est leader dans son monde musical. Il représente un style différent. Il est du “camp opposé”.</small>
+                    </div>
+                    <div class="item" data-match="4">
+                        <b>Fedez</b> 📱
+                        <small>Il est souvent au centre des conflits. Il change parfois de position. Il crée des polémiques.</small>
+                    </div>
+                </div>
+            </div>
+            <div id="feedback1" class="feedback"></div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSolution(1)">Montrer la solution 💡</button>
+                <button class="btn" id="next1" style="display:none" onclick="showPage('page-ex2')">Page suivante ➡</button>
+            </div>
+            <p class="footer-resources" style="text-align: center;">learning and studying resources</p>
+        </div>
+
+        <!-- PAGE 3: EXERCICE 2 (Autorité) -->
+        <div id="page-ex2" class="card hidden">
+            <h2>Épisode 2 : L'Autorité et la Société 👑</h2>
+            <p>Qui commande au Moyen Âge ? Trouve leur équivalent !</p>
+            
+            <div class="matching-container" id="game2">
+                <div class="column left">
+                    <div class="item" data-id="7"><b>Le roi</b><br>(puissant, centralisateur)</div>
+                    <div class="item" data-id="8"><b>Le suzerain / seigneur</b><br>(protecteur)</div>
+                    <div class="item" data-id="9"><b>Le vassal</b><br>(fidèle, dévoué)</div>
+                    <div class="item" data-id="10"><b>Le clerc / le moine</b><br>(savant, lettré)</div>
+                </div>
+                <div class="column right">
+                    <div class="item" data-match="9">
+                        <b>Lautaro Martínez</b> ⚽
+                        <small>Il est loyal à son équipe. Il travaille pour le groupe.</small>
+                    </div>
+                    <div class="item" data-match="10">
+                        <b>Alberto Angela</b> 🦖
+                        <small>Il est cultivé. Il explique l’histoire et la science. Il transmet le savoir.</small>
+                    </div>
+                    <div class="item" data-match="7">
+                        <b>Roi Charles III</b> 🇬🇧
+                        <small>Il est une figure importante. Il rappresenta l’autorità e la tradizione.</small>
+                    </div>
+                    <div class="item" data-match="8">
+                        <b>Silvio Berlusconi</b> 💼
+                        <small>Il est un homme de pouvoir. Il dirige et organise son système.</small>
+                    </div>
+                </div>
+            </div>
+            <div id="feedback2" class="feedback"></div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSolution(2)">Montrer la solution 💡</button>
+                <button class="btn" id="next2" style="display:none" onclick="showPage('page-ex3')">Page suivante ➡</button>
+            </div>
+            <p class="footer-resources" style="text-align: center;">learning and studying resources</p>
+        </div>
+
+        <!-- PAGE 4: EXERCICE 3 (Vie sociale) -->
+        <div id="page-ex3" class="card hidden">
+            <h2>Épisode 3 : La vie de tous les jours 🥖</h2>
+            <p>Relie les métiers et les personnalités !</p>
+            
+            <div class="matching-container" id="game3">
+                <div class="column left">
+                    <div class="item" data-id="11"><b>Le copiste</b> (patient)</div>
+                    <div class="item" data-id="12"><b>Le chevalier</b> (vaillant)</div>
+                    <div class="item" data-id="13"><b>Le serf</b> (non libre)</div>
+                    <div class="item" data-id="14"><b>Le vilain</b> (libre mais dépendant)</div>
+                    <div class="item" data-id="15"><b>Le bourgeois</b> (riche)</div>
+                    <div class="item" data-id="16"><b>Le jongleur</b> (oral)</div>
+                    <div class="item" data-id="17"><b>Le pèlerin</b> (spirituel)</div>
+                </div>
+                <div class="column right">
+                    <div class="item" data-match="12">
+                        <b>Captain America</b> 🛡️
+                        <small>Il est courageux. Il suit des règles morales. Il protège les autres.</small>
+                    </div>
+                    <div class="item" data-match="11">
+                        <b>Maria De Filippi</b> 📺
+                        <small>Elle travaille avec attention. Elle prépare les programmes avec précision.</small>
+                    </div>
+                    <div class="item" data-match="15">
+                        <b>Chiara Ferragni</b> 👜
+                        <small>Elle est riche. Elle travaille dans le commerce et les réseaux sociaux.</small>
+                    </div>
+                    <div class="item" data-match="13">
+                        <b>Young Signorino</b> 🍬
+                        <small>Il dépend beaucoup du système médiatique. Il n’est pas totalement libre.</small>
+                    </div>
+                    <div class="item" data-match="16">
+                        <b>BLANCO</b> 🎤
+                        <small>Il chante et parle sur scène. Il aime le contact avec le public.</small>
+                    </div>
+                    <div class="item" data-match="14">
+                        <b>Tony Effe</b> 💸
+                        <small>Il est libre dans sa musique, mais il travaille dans un système organisé.</small>
+                    </div>
+                    <div class="item" data-match="17">
+                        <b>Ultimo</b> 🎹
+                        <small>Il parle de sentiments. Il voyage beaucoup pour ses concerts. Il cherche un sens personnel.</small>
+                    </div>
+                </div>
+            </div>
+            <div id="feedback3" class="feedback"></div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSolution(3)">Montrer la solution 💡</button>
+                <button class="btn" id="next3" style="display:none" onclick="showPage('page-end')">Terminer ! 🎉</button>
+            </div>
+            <p class="footer-resources" style="text-align: center;">learning and studying resources</p>
+        </div>
+
+        <!-- PAGE 5: END -->
+        <div id="page-end" class="card hidden" style="text-align: center;">
+            <span class="emoji-big">🏆</span>
+            <h2>Félicitations !</h2>
+            <p>Tu es maintenant un expert du Moyen Âge et de la culture Pop !</p>
+            <img src="https://images.unsplash.com/photo-1514539079130-25950c84af65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Château magique">
+            <div class="signature">SITE CREATED BY PROF. MARIA GRAZIA BIANCO</div>
+            <div class="nav-buttons">
+                <button class="btn" onclick="location.reload()">Rejouer ? 🔄</button>
+            </div>
+            <p class="footer-resources">learning and studying resources</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="signature">SITE CREATED BY PROF. MARIA GRAZIA BIANCO</div>
+        <div class="footer-resources">learning and studying resources - 2026</div>
+    </footer>
+
+    <script>
+        let selectedElement = null;
+        let matchesFound = { 1: 0, 2: 0, 3: 0 };
+        const totalMatches = { 1: 6, 2: 4, 3: 7 };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        document.querySelectorAll('.item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (this.classList.contains('correct')) return;
+
+                const parent = this.closest('.matching-container');
+                const column = this.closest('.column');
+                const gameId = parent.id.replace('game', '');
+
+                column.querySelectorAll('.item').forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+
+                if (selectedElement) {
+                    if (selectedElement.column === column) {
+                        selectedElement.el.classList.remove('selected');
+                        selectedElement = { el: this, column: column };
+                        return;
+                    }
+
+                    const left = column.classList.contains('left') ? this : selectedElement.el;
+                    const right = column.classList.contains('right') ? this : selectedElement.el;
+
+                    if (left.dataset.id === right.dataset.match) {
+                        left.classList.replace('selected', 'correct');
+                        right.classList.replace('selected', 'correct');
+                        matchesFound[gameId]++;
+                        document.getElementById(`feedback${gameId}`).innerHTML = "<span style='color:var(--secondary)'>Bravo ! ✅</span>";
+                        
+                        if (matchesFound[gameId] === totalMatches[gameId]) {
+                            document.getElementById(`next${gameId}`).style.display = 'inline-block';
+                            document.getElementById(`feedback${gameId}`).innerHTML = "<span style='color:var(--secondary)'>C'est parfait ! 🎉</span>";
+                        }
+                    } else {
+                        left.classList.add('wrong');
+                        right.classList.add('wrong');
+                        document.getElementById(`feedback${gameId}`).innerHTML = "<span style='color:var(--primary)'>Non, essaie encore ! ❌</span>";
+                        setTimeout(() => {
+                            left.classList.remove('wrong', 'selected');
+                            right.classList.remove('wrong', 'selected');
+                        }, 500);
+                    }
+                    selectedElement = null;
+                } else {
+                    selectedElement = { el: this, column: column };
+                }
+            });
+        });
+
+        function showSolution(gameId) {
+            const container = document.getElementById(`game${gameId}`);
+            const leftItems = container.querySelectorAll('.column.left .item');
+            const rightItems = container.querySelectorAll('.column.right .item');
+
+            leftItems.forEach(left => {
+                const matchId = left.dataset.id;
+                const rightMatch = Array.from(rightItems).find(r => r.dataset.match === matchId);
+                left.classList.add('correct');
+                rightMatch.classList.add('correct');
+            });
+
+            matchesFound[gameId] = totalMatches[gameId];
+            document.getElementById(`next${gameId}`).style.display = 'inline-block';
+            document.getElementById(`feedback${gameId}`).innerText = "Voici les solutions ! 💡";
+        }
+    </script>
+</body>
+</html>
